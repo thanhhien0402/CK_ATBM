@@ -121,8 +121,6 @@ Xem `D:\DiffCSP\README.md`.
 - 18 bẫy cấu hình: 16/16 ca có quy định được cả 3 trình duyệt xử lý đúng; **K14** (khung con mở tệp tĩnh) và **K15** (ký tự non-ASCII) vẫn vượt CSP trên cả 3 trình duyệt.
 - Chỉ 1/630 ca bất nhất giữa trình duyệt (chèn `<base>`, chỉ Chromium).
 
-Chi tiết: `results\thiet-ke-csp\KET_QUA.md` và `dashboard.html`.
-
 ## 7. Giới hạn
 
 - Lớp A chỉ chạy mẫu (~1% quy mô bài báo); không dùng trình duyệt đời cũ; không làm phần mobile.
