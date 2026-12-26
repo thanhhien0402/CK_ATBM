@@ -1,9 +1,5 @@
 # DT070 – Phân tích XSS và thiết kế CSP hiệu quả
 
-Tái hiện bài báo **DiffCSP (NDSS 2023)** và dùng phương pháp của nó để thiết kế, đánh giá CSP cho ứng dụng thật **OWASP Juice Shop**.
-
-> Bài báo: S. Wi, T. T. Nguyen, J. Kim, B. Stock, S. Son, *"DiffCSP: Finding Browser Bugs in Content Security Policy Enforcement through Differential Testing"*, NDSS 2023.
-
 ---
 
 ## 1. Mục tiêu
@@ -12,16 +8,6 @@ Tái hiện bài báo **DiffCSP (NDSS 2023)** và dùng phương pháp của nó
 |-----|----------|---------|
 | **A** | Tái hiện DiffCSP: Generator → Executor → Analyzer, chạy trên trình duyệt mới nhất | `D:\DiffCSP` |
 | **B** | Phân tích XSS trên Juice Shop, thiết kế 7 CSP, đo hiệu quả chặn / hỏng chức năng / độ phức tạp trên 3 trình duyệt | `D:\DT070-XSS-CSP\thiet-ke-csp` |
-
-Câu hỏi nghiên cứu:
-
-| RQ | Câu hỏi |
-|----|---------|
-| RQ1 | Juice Shop có những chỗ bị XSS nào? Bao nhiêu tấn công thành công khi chưa có CSP? |
-| RQ2 | Mỗi CSP chặn được bao nhiêu % tấn công, trên từng trình duyệt? |
-| RQ3 | CSP nào làm hỏng chức năng? Đánh đổi an toàn – chức năng? |
-| RQ4 | Các lỗi bài báo tìm ra còn trên trình duyệt hiện tại không? |
-| RQ5 | Chấm điểm CSP khi chỉ đọc có khớp kết quả chạy thử không? |
 
 ## 2. Môi trường
 
