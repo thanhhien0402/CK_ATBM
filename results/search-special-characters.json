@@ -1,0 +1,18 @@
+{
+  "testedAt": "2026-10-19T18:20:42.534Z",
+  "testValue": "CSP_TEST_<b>MARK</b>",
+  "url": "http://localhost:3000/#/search?q=CSP_TEST_%3Cb%3EMARK%3C%2Fb%3E",
+  "inputValue": "CSP_TEST_<b>MARK</b>",
+  "bodyContainsLiteralMarkup": false,
+  "bodyContainsMarkerText": true,
+  "matchingBoldElementCount": 1,
+  "markedElementDetails": [
+    {
+      "text": "MARK",
+      "outerHTML": "<b>MARK</b>",
+      "parentText": "CSP_TEST_MARK",
+      "parentTag": "SPAN",
+      "parentClass": ""
+    }
+  ]
+}

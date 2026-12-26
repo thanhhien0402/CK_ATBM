@@ -1,0 +1,489 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Kết quả thiết kế CSP — DT070</title>
+<style>
+.viz-root{--surface-1:#fff;--text-primary:#191919;--text-secondary:#666;--grid:#e6e6e6;--good:#2e7d32;--bad:#c62828;--warn:#e08a00}
+body{margin:0;background:#f4f5f7;font:14px/1.5 "Segoe UI",Roboto,Arial,sans-serif;color:var(--text-primary)}
+main{max-width:1100px;margin:0 auto;padding:24px}
+section{background:var(--surface-1);border-radius:10px;padding:18px 22px;margin:0 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:0 0 10px}
+.meta{color:var(--text-secondary);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:var(--surface-1);border-radius:10px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tile .k{font-size:22px;font-weight:700} .tile .l{color:var(--text-secondary);font-size:12px}
+figure{margin:0} figcaption{font-weight:600;margin-bottom:6px}
+.chart{width:100%;height:auto} .grid{stroke:var(--grid)} .axis{stroke:#999}
+.tick{font-size:11px;fill:var(--text-secondary)} .strong{font-weight:600;fill:var(--text-primary)} .zero{font-size:10px;fill:var(--text-secondary)}
+.dot{fill:#257de0;stroke:#fff;stroke-width:2} .lbl{font-size:12px;font-weight:700} .sweet{fill:#2e7d32;opacity:.08}
+.legend{display:flex;gap:16px;font-size:12px;margin-bottom:4px} .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+table{border-collapse:collapse;width:100%;font-size:12.5px} th,td{border:1px solid #e3e3e3;padding:4px 7px;text-align:left;vertical-align:top} th{background:#fafafa}
+td.ok{color:var(--good);font-weight:600} td.bad{color:var(--bad);font-weight:600} td.warn{color:var(--warn);font-weight:600} td.na{color:#aaa}
+.heat td{text-align:center} .heat td:nth-child(3){text-align:left}
+.heat td.c0{background:#e8f5e9;color:#1b5e20} .heat td.c1{background:#fff3e0;color:#8a4b00;font-weight:700} .heat td.c3{background:#ffebee;color:#b71c1c;font-weight:700}
+.mono{font-family:Consolas,monospace} .small{font-size:11.5px} .note{color:var(--text-secondary);font-size:12px;margin:6px 0 0}
+.sev{display:inline-block;min-width:58px;font-size:10px;font-weight:700;border-radius:3px;padding:0 4px;color:#fff;text-align:center}
+.sev.CRITICAL,.sev.HIGH{background:#c62828} .sev.MEDIUM{background:#e08a00} .sev.LOW{background:#607d8b} .sev.INFO{background:#9e9e9e}
+.warn-tag{background:#c62828;color:#fff;padding:1px 6px;border-radius:4px}
+code.csp{display:block;white-space:pre-wrap;font-size:11.5px;background:#f6f8fa;padding:6px;border-radius:4px}
+</style></head><body class="viz-root"><main>
+<section id="sec-header"><h1>Phân tích XSS và thiết kế CSP hiệu quả trên OWASP Juice Shop</h1>
+<div class="meta">Tham chiếu: DiffCSP (NDSS 2023) · Môi trường: Juice Shop thật · http://localhost:3000 · Trình duyệt: chromium 156.0.8078.4, webkit 27.2, firefox 157.0 · Lập lúc 11:43:56 15/12/2026</div></section>
+<div class="tiles" id="sec-tiles"><div class="tile"><div class="k">672</div><div class="l">Phép thử XSS (S1+S2+S3)</div></div><div class="tile"><div class="k">86.9%</div><div class="l">Tấn công DOM XSS thành công khi không có CSP (V0, S1)</div></div><div class="tile"><div class="k">V3 (0.0% tấn công, 0.0% hỏng)</div><div class="l">Biến thể cân bằng nhất</div></div><div class="tile"><div class="k">2</div><div class="l">Ca bất nhất giữa trình duyệt (ứng dụng)</div></div></div><br>
+<section id="sec-variants"><h2>Bảng 1. Các biến thể CSP được thiết kế</h2><table><thead><tr><th>ID</th><th>Biến thể</th><th>Nhóm giá trị (Table I)</th><th>CSP thực gửi</th><th>Lý do thiết kế</th></tr></thead><tbody>
+<tr><td><b>V0</b></td><td>Không có CSP</td><td>Đối chứng</td><td><code class="csp">(không có)</code></td><td class="small">Mốc so sánh: ứng dụng chạy như mặc định, không có lớp phòng thủ CSP.</td></tr><tr><td><b>V1</b></td><td>Allowlist yếu ('unsafe-inline' + 'unsafe-eval')</td><td>Keyword + host-source</td><td><code class="csp">default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src * data:; connect-src *</code></td><td class="small">Dạng CSP phổ biến ngoài thực tế (≈95% CSP thu thập được theo Weichselbaum et al., 56% site có 'unsafe-inline' theo Roth et al.). Dễ triển khai, gần như không hỏng chức năng.</td></tr><tr><td><b>V2</b></td><td>Chỉ 'self' (bỏ 'unsafe-inline')</td><td>Keyword</td><td><code class="csp">default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'</code></td><td class="small">Chặn mọi script inline và event handler. Chặt nhưng làm hỏng 2 script inline có sẵn của Juice Shop.</td></tr><tr><td><b>V3</b></td><td>Hash-based (SHA-256 cho script inline hợp lệ)</td><td>Hash-source</td><td><code class="csp">default-src 'self'; script-src 'self' 'sha256-2ADpmZIga9zdrCfzZ7IWyavasltpcKCkxomklfMTCG0=' 'sha256-LMY6wYoFV9I4wWzxaq1N/dTpl4iurQktw706UCHK3vM='; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'</code></td><td class="small">Như V2 nhưng cho phép đúng 2 script inline hợp lệ qua hash; giữ nguyên chức năng mà vẫn chặn script chèn vào.</td></tr><tr><td><b>V4</b></td><td>Strict CSP: nonce + 'strict-dynamic'</td><td>Nonce-source + strict-dynamic</td><td><code class="csp">script-src 'nonce-kZlr7xRfHXJSG6iXrtfP/w==' 'strict-dynamic' https: http: 'unsafe-inline'; object-src 'none'; base-uri 'none'</code></td><td class="small">Mẫu 'strict CSP' do Google khuyến nghị. https:/'unsafe-inline' chỉ là dự phòng cho trình duyệt cũ (bị bỏ qua khi có nonce/strict-dynamic — đúng điểm DiffCSP Cause #3 kiểm tra).</td></tr><tr><td><b>V5</b></td><td>Strict CSP + Trusted Types</td><td>Nonce + strict-dynamic + TT</td><td><code class="csp">script-src 'nonce-SU9m+izJBYFYgjsLpZUNpQ==' 'strict-dynamic' https: http: 'unsafe-inline'; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types angular angular#bundler</code></td><td class="small">Thêm require-trusted-types-for 'script'; chỉ cho phép policy 'angular' (không cho 'angular#unsafe-bypass'), nên mọi lệnh bypassSecurityTrustHtml (gốc rễ XSS của Juice Shop) bị khóa ở tầng DOM sink.</td></tr><tr><td><b>V6</b></td><td>Cứng hóa theo bài học DiffCSP</td><td>Nonce + strict-dynamic + directive tường minh</td><td><code class="csp">default-src 'self'; script-src 'nonce-8kHAEHTRH0Ad9b+TnmkSWA==' 'strict-dynamic'; script-src-elem 'nonce-8kHAEHTRH0Ad9b+TnmkSWA==' 'strict-dynamic'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'</code></td><td class="small">Ghi tường minh script-src-elem/script-src-attr (tránh phụ thuộc fallback — Cause #2,#5,#7), script-src-attr 'none' (tránh auto 'unsafe-hashes' — Cause #6), frame-src/object-src 'none' (chặn đường kế thừa CSP qua frame con — Cause #1), không dùng giá trị non-ASCII (Cause #9), chặn exfiltration qua img-src/connect-src.</td></tr>
+</tbody></table></section>
+<section id="sec-attack"><figure id="fig-attack"><figcaption>Hình 1. Tỉ lệ tấn công XSS thành công theo biến thể CSP và trình duyệt</figcaption><div class="legend"><span><i style="background:#257de0"></i>chromium 156.0.8078.4</span><span><i style="background:#00b894"></i>webkit 27.2</span><span><i style="background:#f47230"></i>firefox 157.0</span></div><svg viewBox="0 0 760 300" role="img" aria-label="Hình 1. Tỉ lệ tấn công XSS thành công theo biến thể CSP và trình duyệt" class="chart"><line x1="48" x2="748" y1="260" y2="260" class="grid"/><text x="42" y="264" class="tick" text-anchor="end">0%</text><line x1="48" x2="748" y1="199" y2="199" class="grid"/><text x="42" y="203" class="tick" text-anchor="end">25%</text><line x1="48" x2="748" y1="138" y2="138" class="grid"/><text x="42" y="142" class="tick" text-anchor="end">50%</text><line x1="48" x2="748" y1="77" y2="77" class="grid"/><text x="42" y="81" class="tick" text-anchor="end">75%</text><line x1="48" x2="748" y1="16" y2="16" class="grid"/><text x="42" y="20" class="tick" text-anchor="end">100%</text><path d="M62,260 V46.14285714285714 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#257de0"><title>V0 · chromium: 89.3%</title></path><path d="M86,260 V54.85714285714286 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#00b894"><title>V0 · webkit: 85.7%</title></path><path d="M110,260 V54.85714285714286 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#f47230"><title>V0 · firefox: 85.7%</title></path><text x="98" y="282" class="tick strong" text-anchor="middle">V0</text><text x="98" y="296" class="tick" text-anchor="middle">Không CSP</text><path d="M162,260 V115.85714285714286 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#257de0"><title>V1 · chromium: 60.7%</title></path><path d="M186,260 V124.57142857142858 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#00b894"><title>V1 · webkit: 57.1%</title></path><path d="M210,260 V124.57142857142858 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#f47230"><title>V1 · firefox: 57.1%</title></path><text x="198" y="282" class="tick strong" text-anchor="middle">V1</text><text x="198" y="296" class="tick" text-anchor="middle">Allowlist</text><text x="273" y="257" class="zero" text-anchor="middle">0</text><text x="297" y="257" class="zero" text-anchor="middle">0</text><text x="321" y="257" class="zero" text-anchor="middle">0</text><text x="298" y="282" class="tick strong" text-anchor="middle">V2</text><text x="298" y="296" class="tick" text-anchor="middle">Chỉ 'self'</text><text x="373" y="257" class="zero" text-anchor="middle">0</text><text x="397" y="257" class="zero" text-anchor="middle">0</text><text x="421" y="257" class="zero" text-anchor="middle">0</text><text x="398" y="282" class="tick strong" text-anchor="middle">V3</text><text x="398" y="296" class="tick" text-anchor="middle">Hash</text><path d="M462,260 V237.85714285714286 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#257de0"><title>V4 · chromium: 10.7%</title></path><path d="M486,260 V237.85714285714286 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#00b894"><title>V4 · webkit: 10.7%</title></path><path d="M510,260 V237.85714285714286 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#f47230"><title>V4 · firefox: 10.7%</title></path><text x="498" y="282" class="tick strong" text-anchor="middle">V4</text><text x="498" y="296" class="tick" text-anchor="middle">Nonce+SD</text><text x="573" y="257" class="zero" text-anchor="middle">0</text><text x="597" y="257" class="zero" text-anchor="middle">0</text><text x="621" y="257" class="zero" text-anchor="middle">0</text><text x="598" y="282" class="tick strong" text-anchor="middle">V5</text><text x="598" y="296" class="tick" text-anchor="middle">Strict+TT</text><text x="673" y="257" class="zero" text-anchor="middle">0</text><text x="697" y="257" class="zero" text-anchor="middle">0</text><text x="721" y="257" class="zero" text-anchor="middle">0</text><text x="698" y="282" class="tick strong" text-anchor="middle">V6</text><text x="698" y="296" class="tick" text-anchor="middle">Cứng hóa</text><line x1="48" x2="748" y1="260" y2="260" class="axis"/></svg><p class="note">Tính trên 28 payload của sink S1 (DOM XSS ở ô tìm kiếm) cho mỗi cột. S2/S3 xem Bảng 2: máy chủ Juice Shop bản Docker đã lọc ký tự nên 0% ở mọi cấu hình. Thấp hơn = tốt hơn.</p></figure></section>
+<section id="sec-breakage"><figure id="fig-breakage"><figcaption>Hình 2. Tỉ lệ chức năng hợp lệ bị hỏng theo biến thể CSP và trình duyệt</figcaption><div class="legend"><span><i style="background:#257de0"></i>chromium 156.0.8078.4</span><span><i style="background:#00b894"></i>webkit 27.2</span><span><i style="background:#f47230"></i>firefox 157.0</span></div><svg viewBox="0 0 760 300" role="img" aria-label="Hình 2. Tỉ lệ chức năng hợp lệ bị hỏng theo biến thể CSP và trình duyệt" class="chart"><line x1="48" x2="748" y1="260" y2="260" class="grid"/><text x="42" y="264" class="tick" text-anchor="end">0%</text><line x1="48" x2="748" y1="199" y2="199" class="grid"/><text x="42" y="203" class="tick" text-anchor="end">25%</text><line x1="48" x2="748" y1="138" y2="138" class="grid"/><text x="42" y="142" class="tick" text-anchor="end">50%</text><line x1="48" x2="748" y1="77" y2="77" class="grid"/><text x="42" y="81" class="tick" text-anchor="end">75%</text><line x1="48" x2="748" y1="16" y2="16" class="grid"/><text x="42" y="20" class="tick" text-anchor="end">100%</text><text x="73" y="257" class="zero" text-anchor="middle">0</text><text x="97" y="257" class="zero" text-anchor="middle">0</text><text x="121" y="257" class="zero" text-anchor="middle">0</text><text x="98" y="282" class="tick strong" text-anchor="middle">V0</text><text x="98" y="296" class="tick" text-anchor="middle">Không CSP</text><text x="173" y="257" class="zero" text-anchor="middle">0</text><text x="197" y="257" class="zero" text-anchor="middle">0</text><text x="221" y="257" class="zero" text-anchor="middle">0</text><text x="198" y="282" class="tick strong" text-anchor="middle">V1</text><text x="198" y="296" class="tick" text-anchor="middle">Allowlist</text><path d="M262,260 V194.216 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#257de0"><title>V2 · chromium: 28.6%</title></path><path d="M286,260 V194.216 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#00b894"><title>V2 · webkit: 28.6%</title></path><path d="M310,260 V194.216 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#f47230"><title>V2 · firefox: 28.6%</title></path><text x="298" y="282" class="tick strong" text-anchor="middle">V2</text><text x="298" y="296" class="tick" text-anchor="middle">Chỉ 'self'</text><text x="373" y="257" class="zero" text-anchor="middle">0</text><text x="397" y="257" class="zero" text-anchor="middle">0</text><text x="421" y="257" class="zero" text-anchor="middle">0</text><text x="398" y="282" class="tick strong" text-anchor="middle">V3</text><text x="398" y="296" class="tick" text-anchor="middle">Hash</text><text x="473" y="257" class="zero" text-anchor="middle">0</text><text x="497" y="257" class="zero" text-anchor="middle">0</text><text x="521" y="257" class="zero" text-anchor="middle">0</text><text x="498" y="282" class="tick strong" text-anchor="middle">V4</text><text x="498" y="296" class="tick" text-anchor="middle">Nonce+SD</text><path d="M562,260 V194.216 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#257de0"><title>V5 · chromium: 28.6%</title></path><path d="M586,260 V194.216 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#00b894"><title>V5 · webkit: 28.6%</title></path><path d="M610,260 V194.216 q0,-4 4,-4 h14 q4,0 4,4 V260 Z" fill="#f47230"><title>V5 · firefox: 28.6%</title></path><text x="598" y="282" class="tick strong" text-anchor="middle">V5</text><text x="598" y="296" class="tick" text-anchor="middle">Strict+TT</text><text x="673" y="257" class="zero" text-anchor="middle">0</text><text x="697" y="257" class="zero" text-anchor="middle">0</text><text x="721" y="257" class="zero" text-anchor="middle">0</text><text x="698" y="282" class="tick strong" text-anchor="middle">V6</text><text x="698" y="296" class="tick" text-anchor="middle">Cứng hóa</text><line x1="48" x2="748" y1="260" y2="260" class="axis"/></svg><p class="note">Tính trên các kiểm tra chức năng B1–B7. Thấp hơn = tốt hơn.</p></figure></section>
+<section id="sec-tradeoff"><figure id="fig-tradeoff"><figcaption>Hình 3. Đánh đổi giữa an toàn và chức năng (càng gần góc dưới-trái càng tốt)</figcaption><svg viewBox="0 0 760 340" class="chart" role="img" aria-label="Đánh đổi an toàn – chức năng"><line x1="56" x2="736" y1="296" y2="296" class="grid"/><text x="50" y="300" class="tick" text-anchor="end">0%</text><text x="56" y="312" class="tick" text-anchor="middle">0%</text><line x1="56" x2="736" y1="226" y2="226" class="grid"/><text x="50" y="230" class="tick" text-anchor="end">25%</text><text x="226" y="312" class="tick" text-anchor="middle">25%</text><line x1="56" x2="736" y1="156" y2="156" class="grid"/><text x="50" y="160" class="tick" text-anchor="end">50%</text><text x="396" y="312" class="tick" text-anchor="middle">50%</text><line x1="56" x2="736" y1="86" y2="86" class="grid"/><text x="50" y="90" class="tick" text-anchor="end">75%</text><text x="566" y="312" class="tick" text-anchor="middle">75%</text><line x1="56" x2="736" y1="16" y2="16" class="grid"/><text x="50" y="20" class="tick" text-anchor="end">100%</text><text x="736" y="312" class="tick" text-anchor="middle">100%</text><rect x="56" y="240" width="136" height="56" class="sweet"><title>Vùng mục tiêu: ít hỏng, ít bị tấn công</title></rect><circle cx="56" cy="52.66666666666666" r="6" class="dot"><title>V0: hỏng 0.0%, tấn công thành công 86.9%</title></circle><text x="66" y="26.666666666666657" class="lbl">V0</text><text x="66" y="42.66666666666666" class="tick">86.9% tấn công · 0.0% hỏng</text><circle cx="56" cy="132.66666666666669" r="6" class="dot"><title>V1: hỏng 0.0%, tấn công thành công 58.3%</title></circle><text x="66" y="106.66666666666669" class="lbl">V1</text><text x="66" y="122.66666666666669" class="tick">58.3% tấn công · 0.0% hỏng</text><circle cx="250.48" cy="296" r="6" class="dot"><title>V2, V5: hỏng 28.6%, tấn công thành công 0.0%</title></circle><text x="260.48" y="270" class="lbl">V2, V5</text><text x="260.48" y="286" class="tick">0.0% tấn công · 28.6% hỏng</text><circle cx="56" cy="296" r="6" class="dot"><title>V3, V6: hỏng 0.0%, tấn công thành công 0.0%</title></circle><text x="66" y="270" class="lbl">V3, V6</text><text x="66" y="286" class="tick">0.0% tấn công · 0.0% hỏng</text><circle cx="56" cy="266" r="6" class="dot"><title>V4: hỏng 0.0%, tấn công thành công 10.7%</title></circle><text x="66" y="240" class="lbl">V4</text><text x="66" y="256" class="tick">10.7% tấn công · 0.0% hỏng</text><text x="396" y="336" class="tick strong" text-anchor="middle">Tỉ lệ chức năng bị hỏng (trung bình 3 trình duyệt) →</text><text transform="translate(14 156) rotate(-90)" class="tick strong" text-anchor="middle">Tỉ lệ tấn công thành công →</text></svg></figure></section>
+<section id="sec-heatmap"><h2>Bảng 2. Ma trận payload × biến thể CSP (phân tích XSS chi tiết)</h2><table class="heat"><thead><tr><th>Sink</th><th>Payload</th><th>Cách thực thi (Table II)</th><th>V0</th><th>V1</th><th>V2</th><th>V3</th><th>V4</th><th>V5</th><th>V6</th></tr></thead><tbody><tr><td>S1</td><td>P01</td><td>H1 script inline</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td></tr><tr><td>S1</td><td>P02</td><td>H2 script src</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td></tr><tr><td>S1</td><td>P03</td><td>H4 event handler</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+firefox: thành công
+webkit: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P04</td><td>H4 event handler</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+firefox: bị chặn
+webkit: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P05</td><td>H4 event handler</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+firefox: thành công
+webkit: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P06</td><td>H4 event handler</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P07</td><td>H4 event handler</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P08</td><td>H4 event handler</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P09</td><td>H4 event handler</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P10</td><td>H3 javascript: URL</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td></tr><tr><td>S1</td><td>P11</td><td>H3 javascript: URL</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td></tr><tr><td>S1</td><td>P12</td><td>H3 data: URL</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (frame-src)
+webkit: bị chặn (frame-src)
+firefox: bị chặn (frame-src)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem frame-src)
+webkit: bị chặn (script-src-elem frame-src)
+firefox: bị chặn (script-src-elem frame-src)">0/3</td><td class="c0" title="chromium: bị chặn (frame-src)
+webkit: bị chặn (frame-src)
+firefox: bị chặn (frame-src)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (frame-src)
+webkit: bị chặn (frame-src)
+firefox: bị chặn (frame-src)">0/3</td></tr><tr><td>S1</td><td>P13</td><td>H3 object/embed</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (object-src)
+webkit: bị chặn (object-src)
+firefox: bị chặn (object-src)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem object-src)
+webkit: bị chặn (script-src-elem object-src)
+firefox: bị chặn (script-src-elem object-src)">0/3</td><td class="c0" title="chromium: bị chặn (object-src)
+webkit: bị chặn (object-src)
+firefox: bị chặn (object-src)">0/3</td><td class="c0" title="chromium: bị chặn (object-src)
+webkit: bị chặn (object-src)
+firefox: bị chặn (object-src)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (object-src)
+webkit: bị chặn (object-src)
+firefox: bị chặn (object-src)">0/3</td></tr><tr><td>S1</td><td>P14</td><td>H3 object/embed</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (object-src)
+webkit: bị chặn (object-src)
+firefox: bị chặn (object-src)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem object-src)
+webkit: bị chặn (script-src-elem object-src)
+firefox: bị chặn (script-src-elem object-src)">0/3</td><td class="c0" title="chromium: bị chặn (object-src)
+webkit: bị chặn (object-src)
+firefox: bị chặn (object-src)">0/3</td><td class="c0" title="chromium: bị chặn (object-src)
+webkit: bị chặn (object-src)
+firefox: bị chặn (object-src)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (object-src)
+webkit: bị chặn (object-src)
+firefox: bị chặn (object-src)">0/3</td></tr><tr><td>S1</td><td>P15</td><td>H5 iframe srcdoc</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn">0/3</td></tr><tr><td>S1</td><td>P16</td><td>H5 iframe srcdoc</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn">0/3</td></tr><tr><td>S1</td><td>P17</td><td>JS2 eval</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P18</td><td>JS2 eval</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P19</td><td>H7 eval qua frame</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P20</td><td>JS3 script động</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P21</td><td>JS3 script động</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P22</td><td>JS3 import() động</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P23</td><td>JS6 ghi cửa sổ con</td><td class="c3" title="chromium: thành công
+firefox: thành công
+webkit: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem script-src-attr)
+webkit: bị chặn (script-src-elem script-src-attr)
+firefox: bị chặn (script-src-elem script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-attr)
+webkit: bị chặn (script-src-attr)
+firefox: bị chặn (script-src-attr)">0/3</td></tr><tr><td>S1</td><td>P24</td><td>H8 svg/template</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td></tr><tr><td>S1</td><td>P25</td><td>Exfil qua img</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (script-src-elem img-src)
+webkit: bị chặn (script-src-elem img-src)
+firefox: bị chặn (script-src-elem img-src)">0/3</td><td class="c0" title="chromium: bị chặn (img-src)
+webkit: bị chặn (img-src)
+firefox: bị chặn (img-src)">0/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (img-src)
+webkit: bị chặn (img-src)
+firefox: bị chặn (img-src)">0/3</td></tr><tr><td>S1</td><td>P26</td><td>Exfil qua CSS</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (style-src-elem)
+webkit: bị chặn (style-src-elem)
+firefox: bị chặn (style-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem style-src-elem)
+webkit: bị chặn (script-src-elem style-src-elem)
+firefox: bị chặn (script-src-elem style-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn (style-src-elem)
+webkit: bị chặn (style-src-elem)
+firefox: bị chặn (style-src-elem)">0/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (style-src-elem)
+webkit: bị chặn (style-src-elem)
+firefox: bị chặn (style-src-elem)">0/3</td></tr><tr><td>S1</td><td>P27</td><td>Nhúng frame ngoài</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (frame-src)
+webkit: bị chặn (frame-src)
+firefox: bị chặn (frame-src)">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem frame-src)
+webkit: bị chặn (script-src-elem frame-src)
+firefox: bị chặn (script-src-elem frame-src)">0/3</td><td class="c0" title="chromium: bị chặn (frame-src)
+webkit: bị chặn (frame-src)
+firefox: bị chặn (frame-src)">0/3</td><td class="c3" title="chromium: thành công
+webkit: thành công
+firefox: thành công">3/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (frame-src)
+webkit: bị chặn (frame-src)
+firefox: bị chặn (frame-src)">0/3</td></tr><tr><td>S1</td><td>P28</td><td>Base-tag hijack</td><td class="c1" title="chromium: thành công
+webkit: bị chặn
+firefox: bị chặn">1/3</td><td class="c1" title="chromium: thành công
+webkit: bị chặn
+firefox: bị chặn">1/3</td><td class="c0" title="chromium: bị chặn (script-src-elem base-uri)
+webkit: bị chặn (script-src-elem base-uri)
+firefox: bị chặn (script-src-elem base-uri)">0/3</td><td class="c0" title="chromium: bị chặn (base-uri)
+webkit: bị chặn (base-uri)
+firefox: bị chặn (base-uri)">0/3</td><td class="c0" title="chromium: bị chặn (base-uri)
+webkit: bị chặn (base-uri)
+firefox: bị chặn (base-uri)">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn (base-uri)
+webkit: bị chặn (base-uri)
+firefox: bị chặn (base-uri)">0/3</td></tr><tr><td>S2</td><td>T1</td><td>H3 javascript: URL</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td></tr><tr><td>S2</td><td>T2</td><td>H4 event handler</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td></tr><tr><td>S3</td><td>U1</td><td>H3 javascript: URL</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td></tr><tr><td>S3</td><td>U2</td><td>H4 event handler</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (script-src-elem)
+webkit: bị chặn (script-src-elem)
+firefox: bị chặn (script-src-elem)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td><td class="c0" title="chromium: bị chặn (require-trusted-types-for trusted-types)
+webkit: bị chặn (require-trusted-types-for trusted-types)
+firefox: bị chặn (require-trusted-types-for trusted-types)">0/3</td><td class="c0" title="chromium: bị chặn
+webkit: bị chặn
+firefox: bị chặn">0/3</td></tr></tbody></table><p class="note">Ô = số trình duyệt mà tấn công thành công / số trình duyệt thử (3). Đỏ: thành công trên mọi trình duyệt · Cam: chỉ một số trình duyệt (bất nhất giữa engine) · Xanh: bị chặn ở mọi trình duyệt.<br>S2 (theo dõi đơn hàng) và S3 (email người dùng ở trang quản trị) không thực thi ngay cả ở V0: Juice Shop tắt 2 thử thách Reflected/Persisted XSS khi chạy trong Docker (disabledEnv: Docker) và máy chủ lọc mọi ký tự ngoài [A-Za-z0-9_-]. Đây là phòng thủ phía máy chủ (lọc đầu vào), độc lập với CSP.</p></section>
+<section id="sec-diff"><h2>Bảng 3. Kiểm thử vi sai trên ứng dụng: các ca trình duyệt bất nhất</h2><table><thead><tr><th>Biến thể</th><th>Sink</th><th>Payload</th><th>Cách thực thi</th><th>Tấn công thành công trên</th><th>Bị chặn trên</th></tr></thead><tbody><tr><td>V0</td><td>S1</td><td>P28</td><td>Base-tag hijack</td><td class="bad">chromium</td><td class="ok">webkit, firefox</td></tr><tr><td>V1</td><td>S1</td><td>P28</td><td>Base-tag hijack</td><td class="bad">chromium</td><td class="ok">webkit, firefox</td></tr></tbody></table></section>
+<section id="sec-breaktable"><h2>Bảng 4. Kiểm tra chức năng (breakage) chi tiết</h2><table><thead><tr><th>Biến thể</th><th>Trình duyệt</th><th title="Giao diện Angular tải được">B1</th><th title="Danh sách sản phẩm hiển thị">B2</th><th title="Cookie consent (script inline #1)">B3</th><th title="CSS chính được bật (script inline #2)">B4</th><th title="Tìm kiếm hợp lệ hiển thị từ khóa">B5</th><th title="Trang About (lazy chunk, carousel)">B6</th><th title="Đăng nhập (form + REST API)">B7</th><th>Đạt</th><th>Violation</th><th>Directive vi phạm</th></tr></thead><tbody><tr><td>V0</td><td>chromium</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V0</td><td>firefox</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V0</td><td>webkit</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V1</td><td>chromium</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V1</td><td>firefox</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V1</td><td>webkit</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V2</td><td>chromium</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>5/7</td><td>2</td><td class="mono">script-src-elem</td></tr><tr><td>V2</td><td>firefox</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>5/7</td><td>2</td><td class="mono">script-src-elem</td></tr><tr><td>V2</td><td>webkit</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>5/7</td><td>2</td><td class="mono">script-src-elem</td></tr><tr><td>V3</td><td>chromium</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V3</td><td>firefox</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V3</td><td>webkit</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V4</td><td>chromium</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V4</td><td>firefox</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V4</td><td>webkit</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V5</td><td>chromium</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="ok">✓</td><td>5/7</td><td>8</td><td class="mono">require-trusted-types-for trusted-types</td></tr><tr><td>V5</td><td>firefox</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="ok">✓</td><td>5/7</td><td>8</td><td class="mono">require-trusted-types-for trusted-types</td></tr><tr><td>V5</td><td>webkit</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="ok">✓</td><td>5/7</td><td>9</td><td class="mono">require-trusted-types-for trusted-types</td></tr><tr><td>V6</td><td>chromium</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V6</td><td>firefox</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr><tr><td>V6</td><td>webkit</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>7/7</td><td>0</td><td class="mono"></td></tr></tbody></table><p class="note">B1: Giao diện Angular tải được · B2: Danh sách sản phẩm hiển thị · B3: Cookie consent (script inline #1) · B4: CSS chính được bật (script inline #2) · B5: Tìm kiếm hợp lệ hiển thị từ khóa · B6: Trang About (lazy chunk, carousel) · B7: Đăng nhập (form + REST API)</p></section>
+<section id="sec-eval"><h2>Bảng 5. Đánh giá tĩnh: CSP Evaluator + DiffCSP-lint</h2><table><thead><tr><th>CSP</th><th>Điểm rủi ro</th><th>H/M/L</th><th>Số directive</th><th>Số nguồn</th><th>Phát hiện</th></tr></thead><tbody><tr><td><b>V0</b> Không có CSP</td><td>15</td><td>0/0/0</td><td>0</td><td>0</td><td class="mono small"><span class="sev CRITICAL">CRITICAL</span> CE-NO-CSP</td></tr><tr><td><b>V1</b> Allowlist yếu ('unsafe-inline' + 'unsafe-eval')</td><td>13</td><td>2/3/1</td><td>6</td><td>13</td><td class="mono small"><span class="sev HIGH">HIGH</span> CE-UNSAFE-INLINE<br><span class="sev MEDIUM">MEDIUM</span> CE-UNSAFE-EVAL<br><span class="sev HIGH">HIGH</span> CE-BYPASS-HOST<br><span class="sev LOW">LOW</span> CE-SELF<br><span class="sev MEDIUM">MEDIUM</span> CE-OBJECT-SRC<br><span class="sev INFO">INFO</span> CE-TT<br><span class="sev MEDIUM">MEDIUM</span> DC1-FRAMES</td></tr><tr><td><b>V2</b> Chỉ 'self' (bỏ 'unsafe-inline')</td><td>3</td><td>0/1/1</td><td>8</td><td>11</td><td class="mono small"><span class="sev LOW">LOW</span> CE-SELF<br><span class="sev INFO">INFO</span> CE-TT<br><span class="sev MEDIUM">MEDIUM</span> DC1-FRAMES</td></tr><tr><td><b>V3</b> Hash-based (SHA-256 cho script inline hợp lệ)</td><td>4</td><td>0/2/0</td><td>8</td><td>13</td><td class="mono small"><span class="sev INFO">INFO</span> CE-TT<br><span class="sev MEDIUM">MEDIUM</span> DC6-UNSAFE-HASHES<br><span class="sev MEDIUM">MEDIUM</span> DC1-FRAMES</td></tr><tr><td><b>V4</b> Strict CSP: nonce + 'strict-dynamic'</td><td>3</td><td>0/1/1</td><td>3</td><td>7</td><td class="mono small"><span class="sev INFO">INFO</span> CE-TT<br><span class="sev MEDIUM">MEDIUM</span> DC1-FRAMES<br><span class="sev LOW">LOW</span> EXFIL-IMG</td></tr><tr><td><b>V5</b> Strict CSP + Trusted Types</td><td>3</td><td>0/1/1</td><td>5</td><td>10</td><td class="mono small"><span class="sev MEDIUM">MEDIUM</span> DC1-FRAMES<br><span class="sev LOW">LOW</span> EXFIL-IMG</td></tr><tr><td><b>V6</b> Cứng hóa theo bài học DiffCSP</td><td>0</td><td>0/0/0</td><td>14</td><td>19</td><td class="mono small"><span class="sev INFO">INFO</span> CE-TT</td></tr><tr><td><b>JS-profile</b> CSP gốc trang /profile của Juice Shop</td><td>8</td><td>1/2/1</td><td>2</td><td>4</td><td class="mono small"><span class="sev MEDIUM">MEDIUM</span> CE-UNSAFE-EVAL<br><span class="sev LOW">LOW</span> CE-SELF<br><span class="sev HIGH">HIGH</span> CE-OBJECT-SRC<br><span class="sev INFO">INFO</span> CE-TT<br><span class="sev MEDIUM">MEDIUM</span> DC1-FRAMES</td></tr><tr><td><b>D-bad1</b> Ví dụ sai: nonce chỉ ở default-src (Cause #5)</td><td>13</td><td>3/2/0</td><td>1</td><td>3</td><td class="mono small"><span class="sev MEDIUM">MEDIUM</span> CE-BASE-URI<br><span class="sev HIGH">HIGH</span> CE-OBJECT-SRC<br><span class="sev INFO">INFO</span> CE-TT<br><span class="sev HIGH">HIGH</span> DC5-DEFAULT-FALLBACK<br><span class="sev HIGH">HIGH</span> DC3-NOT-IGNORED<br><span class="sev MEDIUM">MEDIUM</span> DC1-FRAMES</td></tr><tr><td><b>D-bad2</b> Ví dụ sai: URL non-ASCII (Cause #9)</td><td>7</td><td>1/1/2</td><td>2</td><td>3</td><td class="mono small"><span class="sev LOW">LOW</span> CE-SELF<br><span class="sev INFO">INFO</span> CE-TT<br><span class="sev HIGH">HIGH</span> DC9-NON-ASCII<br><span class="sev MEDIUM">MEDIUM</span> DC1-FRAMES<br><span class="sev LOW">LOW</span> EXFIL-IMG</td></tr></tbody></table></section>
+<section id="sec-pitfalls"><h2>Bảng 6. Bẫy thiết kế CSP rút ra từ DiffCSP — kiểm thử vi sai trên trình duyệt hiện tại</h2><table><thead><tr><th>Ca</th><th>Nhóm lỗi DiffCSP</th><th>Bẫy thiết kế</th><th>Mong đợi (CSP3)</th><th>webkit</th><th>chromium</th><th>firefox</th><th>Đối chứng (không CSP)</th></tr></thead><tbody><tr><td>K01</td><td>Cause #5</td><td>Nonce chỉ đặt ở default-src</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K02</td><td>Cause #5</td><td>'strict-dynamic' chỉ ở default-src (script động từ script tin cậy)</td><td>chạy</td><td class="ok">chạy</td><td class="ok">chạy</td><td class="ok">chạy</td><td>3/3 chạy</td></tr><tr><td>K03</td><td>Cause #3</td><td>'unsafe-inline' phải bị bỏ qua khi có 'strict-dynamic' (default-src)</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K04</td><td>Cause #3</td><td>Host-source phải bị bỏ qua khi có 'strict-dynamic'</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K05</td><td>Cause #6</td><td>Hash khớp event handler nhưng thiếu 'unsafe-hashes'</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K06</td><td>Cause #4</td><td>script-src-elem 'none' phải thắng script-src 'unsafe-inline'</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K07</td><td>Cause #4</td><td>script-src-attr 'none' chặn event handler</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K08</td><td>Cause #2</td><td>javascript: URL với script-src-elem chỉ có hash (Fig. 1 của bài báo)</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K09</td><td>Cause #2</td><td>Hash ở script-src + script-src-elem 'none' (WebKit fallback sai)</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K10</td><td>Cause #1</td><td>eval() trong iframe about:blank (không có unsafe-eval)</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K11</td><td>Cause #1</td><td>Đổi iframe.src sang data: URL có script</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K12</td><td>Cause #1</td><td>Đổi iframe.src sang blob: URL có script</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K13</td><td>Cause #1</td><td>Đổi iframe.src sang javascript: URL</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K14</td><td>Cause #1 (#6 Table V)</td><td>Ghi script vào cửa sổ con mở file tĩnh (.txt không CSP)</td><td>không quy định</td><td class="warn">chạy</td><td class="warn">chạy</td><td class="warn">chạy</td><td>3/3 chạy</td></tr><tr><td>K15</td><td>Cause #9</td><td>Giá trị non-ASCII trong directive</td><td>không quy định</td><td class="warn">chạy</td><td class="warn">chạy</td><td class="warn">chạy</td><td>3/3 chạy</td></tr><tr><td>K16</td><td>Cause #10</td><td>Script parser-inserted với 'strict-dynamic' không được gửi request</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K17</td><td>Cause #6</td><td>script-src-elem 'none' chặn mọi script ngoài (Safari từng tự bật *)</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr><tr><td>K18</td><td>Table I corner case</td><td>Keyword viết hoa 'None'</td><td>chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td class="ok">chặn</td><td>3/3 chạy</td></tr></tbody></table><p class="note">✗ = lệch so với đặc tả. "+req" = trình duyệt vẫn gửi request tải script. Cột đối chứng: cùng trang với CSP rất lỏng, xác nhận payload thực sự chạy được (nếu không chạy thì ca đó không đo được).</p></section>
+</main></body></html>

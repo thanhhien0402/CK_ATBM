@@ -1,0 +1,4 @@
+﻿configuration,sourceFile,javascriptExecuted,violationCount,dispositions
+"Không CSP","xss-execution-check.json","true","0","Không có dữ liệu"
+"CSP Report-Only","xss-csp-report-only.json","true","46","report"
+"CSP Enforce","xss-csp-enforce.json","false","3","enforce"

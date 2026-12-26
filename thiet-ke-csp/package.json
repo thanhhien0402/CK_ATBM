@@ -1,0 +1,17 @@
+{
+  "name": "dt070-thiet-ke-csp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DT070 – Phân tích XSS và thiết kế CSP hiệu quả trên OWASP Juice Shop (tham chiếu DiffCSP, NDSS 2023)",
+  "scripts": {
+    "evaluate": "node scripts/03-csp-evaluate.js",
+    "pitfalls": "node scripts/04-diffcsp-pitfalls.js",
+    "breakage": "node scripts/02-breakage.js",
+    "matrix": "node scripts/01-xss-matrix.js",
+    "persisted": "node scripts/05-persisted-xss.js",
+    "report": "node scripts/06-report.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1"
+  }
+}

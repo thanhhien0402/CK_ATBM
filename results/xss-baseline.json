@@ -1,0 +1,19 @@
+{
+  "testedAt": "2026-10-19T18:44:33.862Z",
+  "testType": "Benign search input baseline",
+  "result": {
+    "pageUrl": "http://localhost:3000/#/search?q=XSS_BASELINE_MARKER",
+    "documentTitle": "OWASP Juice Shop",
+    "inputValue": "XSS_BASELINE_MARKER",
+    "markerFoundInDOM": true,
+    "matchingElements": [
+      {
+        "tagName": "SPAN",
+        "textContent": "XSS_BASELINE_MARKER",
+        "outerHTML": "<span _ngcontent-ng-c1161564479=\"\" id=\"searchValue\">XSS_BASELINE_MARKER</span>"
+      }
+    ]
+  },
+  "executedDialogs": [],
+  "pageErrors": []
+}

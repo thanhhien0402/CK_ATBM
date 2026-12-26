@@ -1,0 +1,209 @@
+{
+  "testedAt": "2026-10-19T18:40:46.572Z",
+  "environment": "Isolated local CSP test page",
+  "results": [
+    {
+      "case": "base-uri-unrestricted",
+      "targetDirective": "base-uri",
+      "policy": "default-src 'self'; script-src 'nonce-lab123'",
+      "initialBaseURI": "https://example.org/base/",
+      "finalBaseURI": "https://example.org/base/",
+      "finalPageUrl": "http://csp-lab.local/",
+      "objectElementPresent": true,
+      "violations": [
+        {
+          "directive": "object-src",
+          "blockedURI": "data",
+          "disposition": "enforce"
+        }
+      ],
+      "targetDirectiveViolations": 0,
+      "consoleCspMessages": [
+        {
+          "source": "console",
+          "message": "Loading plugin data from 'data:text/html,OBJECT_TEST' violates the following Content Security Policy directive: \"default-src 'self'\". Note that 'object-src' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked."
+        }
+      ]
+    },
+    {
+      "case": "base-uri-none",
+      "targetDirective": "base-uri",
+      "policy": "default-src 'self'; script-src 'nonce-lab123'; base-uri 'none'",
+      "initialBaseURI": "http://csp-lab.local/",
+      "finalBaseURI": "http://csp-lab.local/",
+      "finalPageUrl": "http://csp-lab.local/",
+      "objectElementPresent": true,
+      "violations": [
+        {
+          "directive": "base-uri",
+          "blockedURI": "https://example.org/base/",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "object-src",
+          "blockedURI": "data",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "base-uri",
+          "blockedURI": "https://example.org/base/",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "base-uri",
+          "blockedURI": "https://example.org/base/",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "base-uri",
+          "blockedURI": "https://example.org/base/",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "base-uri",
+          "blockedURI": "https://example.org/base/",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "base-uri",
+          "blockedURI": "https://example.org/base/",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "base-uri",
+          "blockedURI": "https://example.org/base/",
+          "disposition": "enforce"
+        }
+      ],
+      "targetDirectiveViolations": 7,
+      "consoleCspMessages": [
+        {
+          "source": "console",
+          "message": "Setting the document's base URI to 'https://example.org/base/' violates the following Content Security Policy directive: \"base-uri 'none'\". The action has been blocked."
+        },
+        {
+          "source": "console",
+          "message": "Loading plugin data from 'data:text/html,OBJECT_TEST' violates the following Content Security Policy directive: \"default-src 'self'\". Note that 'object-src' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked."
+        },
+        {
+          "source": "console",
+          "message": "Setting the document's base URI to 'https://example.org/base/' violates the following Content Security Policy directive: \"base-uri 'none'\". The action has been blocked."
+        },
+        {
+          "source": "console",
+          "message": "Setting the document's base URI to 'https://example.org/base/' violates the following Content Security Policy directive: \"base-uri 'none'\". The action has been blocked."
+        },
+        {
+          "source": "console",
+          "message": "Setting the document's base URI to 'https://example.org/base/' violates the following Content Security Policy directive: \"base-uri 'none'\". The action has been blocked."
+        },
+        {
+          "source": "console",
+          "message": "Setting the document's base URI to 'https://example.org/base/' violates the following Content Security Policy directive: \"base-uri 'none'\". The action has been blocked."
+        },
+        {
+          "source": "console",
+          "message": "Setting the document's base URI to 'https://example.org/base/' violates the following Content Security Policy directive: \"base-uri 'none'\". The action has been blocked."
+        },
+        {
+          "source": "console",
+          "message": "Setting the document's base URI to 'https://example.org/base/' violates the following Content Security Policy directive: \"base-uri 'none'\". The action has been blocked."
+        },
+        {
+          "source": "console",
+          "message": "Setting the document's base URI to 'https://example.org/base/' violates the following Content Security Policy directive: \"base-uri 'none'\". The action has been blocked."
+        }
+      ]
+    },
+    {
+      "case": "form-action-unrestricted",
+      "targetDirective": "form-action",
+      "policy": "default-src 'self'; script-src 'nonce-lab123'",
+      "initialBaseURI": "https://example.org/base/",
+      "finalBaseURI": "https://example.org/base/",
+      "finalPageUrl": "http://csp-lab.local/",
+      "objectElementPresent": true,
+      "violations": [
+        {
+          "directive": "object-src",
+          "blockedURI": "data",
+          "disposition": "enforce"
+        }
+      ],
+      "targetDirectiveViolations": 0,
+      "consoleCspMessages": [
+        {
+          "source": "console",
+          "message": "Loading plugin data from 'data:text/html,OBJECT_TEST' violates the following Content Security Policy directive: \"default-src 'self'\". Note that 'object-src' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked."
+        }
+      ]
+    },
+    {
+      "case": "form-action-self",
+      "targetDirective": "form-action",
+      "policy": "default-src 'self'; script-src 'nonce-lab123'; form-action 'self'",
+      "initialBaseURI": "https://example.org/base/",
+      "finalBaseURI": "https://example.org/base/",
+      "finalPageUrl": "http://csp-lab.local/",
+      "objectElementPresent": true,
+      "violations": [
+        {
+          "directive": "object-src",
+          "blockedURI": "data",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "form-action",
+          "blockedURI": "https://example.org/submit?",
+          "disposition": "enforce"
+        }
+      ],
+      "targetDirectiveViolations": 1,
+      "consoleCspMessages": [
+        {
+          "source": "console",
+          "message": "Loading plugin data from 'data:text/html,OBJECT_TEST' violates the following Content Security Policy directive: \"default-src 'self'\". Note that 'object-src' was not explicitly set, so 'default-src' is used as a fallback. The action has been blocked."
+        },
+        {
+          "source": "console",
+          "message": "Sending form data to 'https://example.org/submit?' violates the following Content Security Policy directive: \"form-action 'self'\". The request has been blocked.\n"
+        }
+      ]
+    },
+    {
+      "case": "object-src-data",
+      "targetDirective": "object-src",
+      "policy": "default-src 'self'; script-src 'nonce-lab123'; frame-src data:; object-src data:",
+      "initialBaseURI": "https://example.org/base/",
+      "finalBaseURI": "https://example.org/base/",
+      "finalPageUrl": "http://csp-lab.local/",
+      "objectElementPresent": true,
+      "violations": [],
+      "targetDirectiveViolations": 0,
+      "consoleCspMessages": []
+    },
+    {
+      "case": "object-src-none",
+      "targetDirective": "object-src",
+      "policy": "default-src 'self'; script-src 'nonce-lab123'; frame-src data:; object-src 'none'",
+      "initialBaseURI": "https://example.org/base/",
+      "finalBaseURI": "https://example.org/base/",
+      "finalPageUrl": "http://csp-lab.local/",
+      "objectElementPresent": true,
+      "violations": [
+        {
+          "directive": "object-src",
+          "blockedURI": "data",
+          "disposition": "enforce"
+        }
+      ],
+      "targetDirectiveViolations": 1,
+      "consoleCspMessages": [
+        {
+          "source": "console",
+          "message": "Loading plugin data from 'data:text/html,OBJECT_TEST' violates the following Content Security Policy directive: \"object-src 'none'\". The action has been blocked."
+        }
+      ]
+    }
+  ]
+}

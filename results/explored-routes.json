@@ -1,0 +1,124 @@
+[
+  {
+    "requestedRoute": "/",
+    "status": 200,
+    "title": "OWASP Juice Shop",
+    "url": "http://localhost:3000/#/",
+    "heading": "OWASP Juice Shop",
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "",
+        "name": "",
+        "ariaLabel": null
+      }
+    ],
+    "forms": 0
+  },
+  {
+    "requestedRoute": "/#/search",
+    "status": null,
+    "title": "OWASP Juice Shop",
+    "url": "http://localhost:3000/#/search",
+    "heading": "OWASP Juice Shop",
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "",
+        "name": "",
+        "ariaLabel": null
+      }
+    ],
+    "forms": 0
+  },
+  {
+    "requestedRoute": "/#/login",
+    "status": null,
+    "title": "OWASP Juice Shop",
+    "url": "http://localhost:3000/#/login",
+    "heading": "OWASP Juice Shop",
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "",
+        "name": "",
+        "ariaLabel": null
+      },
+      {
+        "type": "text",
+        "placeholder": "",
+        "name": "ng.form0.email",
+        "ariaLabel": "Text field for the login email"
+      },
+      {
+        "type": "password",
+        "placeholder": "",
+        "name": "ng.form0.password",
+        "ariaLabel": "Text field for the login password"
+      },
+      {
+        "type": "checkbox",
+        "placeholder": "",
+        "name": "ng.form0.rememberMe",
+        "ariaLabel": "Checkbox to stay logged in or not logged in"
+      }
+    ],
+    "forms": 1
+  },
+  {
+    "requestedRoute": "/#/register",
+    "status": null,
+    "title": "OWASP Juice Shop",
+    "url": "http://localhost:3000/#/register",
+    "heading": "OWASP Juice Shop",
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "",
+        "name": "",
+        "ariaLabel": null
+      },
+      {
+        "type": "text",
+        "placeholder": "",
+        "name": "ng.form1.email",
+        "ariaLabel": "Email address field"
+      },
+      {
+        "type": "password",
+        "placeholder": "",
+        "name": "ng.form1.password",
+        "ariaLabel": "Field for the password"
+      },
+      {
+        "type": "password",
+        "placeholder": "",
+        "name": "ng.form1.repeatPassword",
+        "ariaLabel": "Field to confirm the password"
+      },
+      {
+        "type": "text",
+        "placeholder": "Answer to your security question",
+        "name": "ng.form1.securityAnswer",
+        "ariaLabel": "Field for the answer to the security question"
+      }
+    ],
+    "forms": 1
+  },
+  {
+    "requestedRoute": "/#/about",
+    "status": null,
+    "title": "OWASP Juice Shop",
+    "url": "http://localhost:3000/#/about",
+    "heading": "OWASP Juice Shop",
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "",
+        "name": "",
+        "ariaLabel": null
+      }
+    ],
+    "forms": 0
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "collectedAt": "2026-10-19T17:45:54.417Z",
+  "url": "http://localhost:3000/#/",
+  "browserViolationCount": 0,
+  "browserViolations": [],
+  "consoleEventCount": 0,
+  "consoleEvents": [],
+  "note": "Kết quả chỉ phản ánh các sự kiện quan sát được trong lần tải trang này; không phải kết luận tổng thể về bảo mật XSS/CSP."
+}

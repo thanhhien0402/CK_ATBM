@@ -1,0 +1,378 @@
+[
+  {
+    "id": "V0",
+    "name": "Không có CSP",
+    "csp": null,
+    "findings": [
+      {
+        "sev": "CRITICAL",
+        "rule": "CE-NO-CSP",
+        "msg": "Không có CSP: mọi payload XSS đều có thể chạy.",
+        "src": "CSP Evaluator"
+      }
+    ],
+    "complexity": {
+      "directives": 0,
+      "sources": 0,
+      "length": 0
+    },
+    "score": 15,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  {
+    "id": "V1",
+    "name": "Allowlist yếu ('unsafe-inline' + 'unsafe-eval')",
+    "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src * data:; connect-src *",
+    "findings": [
+      {
+        "sev": "HIGH",
+        "rule": "CE-UNSAFE-INLINE",
+        "msg": "'unsafe-inline' trong script-src cho phép script inline/event handler bị chèn.",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "MEDIUM",
+        "rule": "CE-UNSAFE-EVAL",
+        "msg": "'unsafe-eval' cho phép eval()/Function()/setTimeout(chuỗi).",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "HIGH",
+        "rule": "CE-BYPASS-HOST",
+        "msg": "Host cdnjs.cloudflare.com chứa thư viện/JSONP dùng để vượt CSP allowlist.",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "LOW",
+        "rule": "CE-SELF",
+        "msg": "Allowlist 'self': file tải lên/JSONP cùng origin có thể bị lợi dụng.",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "MEDIUM",
+        "rule": "CE-OBJECT-SRC",
+        "msg": "object-src kế thừa 'self' từ default-src; nên đặt 'none'.",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "INFO",
+        "rule": "CE-TT",
+        "msg": "Chưa bật Trusted Types (require-trusted-types-for 'script').",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "MEDIUM",
+        "rule": "DC1-FRAMES",
+        "msg": "Không giới hạn frame-src: frame con data:/blob:/about: là nơi phát sinh lỗi kế thừa CSP (Cause #1, 8/29 lỗi bảo mật).",
+        "src": "DiffCSP"
+      }
+    ],
+    "complexity": {
+      "directives": 6,
+      "sources": 13,
+      "length": 234
+    },
+    "score": 13,
+    "high": 2,
+    "medium": 3,
+    "low": 1
+  },
+  {
+    "id": "V2",
+    "name": "Chỉ 'self' (bỏ 'unsafe-inline')",
+    "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'",
+    "findings": [
+      {
+        "sev": "LOW",
+        "rule": "CE-SELF",
+        "msg": "Allowlist 'self': file tải lên/JSONP cùng origin có thể bị lợi dụng.",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "INFO",
+        "rule": "CE-TT",
+        "msg": "Chưa bật Trusted Types (require-trusted-types-for 'script').",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "MEDIUM",
+        "rule": "DC1-FRAMES",
+        "msg": "Không giới hạn frame-src: frame con data:/blob:/about: là nơi phát sinh lỗi kế thừa CSP (Cause #1, 8/29 lỗi bảo mật).",
+        "src": "DiffCSP"
+      }
+    ],
+    "complexity": {
+      "directives": 8,
+      "sources": 11,
+      "length": 192
+    },
+    "score": 3,
+    "high": 0,
+    "medium": 1,
+    "low": 1
+  },
+  {
+    "id": "V3",
+    "name": "Hash-based (SHA-256 cho script inline hợp lệ)",
+    "csp": "default-src 'self'; script-src 'self' 'sha256-HASH_INLINE_1=' 'sha256-HASH_INLINE_2='; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'",
+    "findings": [
+      {
+        "sev": "INFO",
+        "rule": "CE-TT",
+        "msg": "Chưa bật Trusted Types (require-trusted-types-for 'script').",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "MEDIUM",
+        "rule": "DC6-UNSAFE-HASHES",
+        "msg": "Có hash nhưng không khóa script-src-attr: Firefox từng tự bật 'unsafe-hashes' cho event handler (Cause #6) → thêm script-src-attr 'none'.",
+        "src": "DiffCSP"
+      },
+      {
+        "sev": "MEDIUM",
+        "rule": "DC1-FRAMES",
+        "msg": "Không giới hạn frame-src: frame con data:/blob:/about: là nơi phát sinh lỗi kế thừa CSP (Cause #1, 8/29 lỗi bảo mật).",
+        "src": "DiffCSP"
+      }
+    ],
+    "complexity": {
+      "directives": 8,
+      "sources": 13,
+      "length": 240
+    },
+    "score": 4,
+    "high": 0,
+    "medium": 2,
+    "low": 0
+  },
+  {
+    "id": "V4",
+    "name": "Strict CSP: nonce + 'strict-dynamic'",
+    "csp": "script-src 'nonce-R4nd0mN0nce==' 'strict-dynamic' https: http: 'unsafe-inline'; object-src 'none'; base-uri 'none'",
+    "findings": [
+      {
+        "sev": "INFO",
+        "rule": "CE-TT",
+        "msg": "Chưa bật Trusted Types (require-trusted-types-for 'script').",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "MEDIUM",
+        "rule": "DC1-FRAMES",
+        "msg": "Không giới hạn frame-src: frame con data:/blob:/about: là nơi phát sinh lỗi kế thừa CSP (Cause #1, 8/29 lỗi bảo mật).",
+        "src": "DiffCSP"
+      },
+      {
+        "sev": "LOW",
+        "rule": "EXFIL-IMG",
+        "msg": "Không giới hạn img-src/connect-src: dữ liệu có thể bị rò rỉ qua request ra ngoài.",
+        "src": "Đề tài"
+      }
+    ],
+    "complexity": {
+      "directives": 3,
+      "sources": 7,
+      "length": 114
+    },
+    "score": 3,
+    "high": 0,
+    "medium": 1,
+    "low": 1
+  },
+  {
+    "id": "V5",
+    "name": "Strict CSP + Trusted Types",
+    "csp": "script-src 'nonce-R4nd0mN0nce==' 'strict-dynamic' https: http: 'unsafe-inline'; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types angular angular#bundler",
+    "findings": [
+      {
+        "sev": "MEDIUM",
+        "rule": "DC1-FRAMES",
+        "msg": "Không giới hạn frame-src: frame con data:/blob:/about: là nơi phát sinh lỗi kế thừa CSP (Cause #1, 8/29 lỗi bảo mật).",
+        "src": "DiffCSP"
+      },
+      {
+        "sev": "LOW",
+        "rule": "EXFIL-IMG",
+        "msg": "Không giới hạn img-src/connect-src: dữ liệu có thể bị rò rỉ qua request ra ngoài.",
+        "src": "Đề tài"
+      }
+    ],
+    "complexity": {
+      "directives": 5,
+      "sources": 10,
+      "length": 189
+    },
+    "score": 3,
+    "high": 0,
+    "medium": 1,
+    "low": 1
+  },
+  {
+    "id": "V6",
+    "name": "Cứng hóa theo bài học DiffCSP",
+    "csp": "default-src 'self'; script-src 'nonce-R4nd0mN0nce==' 'strict-dynamic'; script-src-elem 'nonce-R4nd0mN0nce==' 'strict-dynamic'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'",
+    "findings": [
+      {
+        "sev": "INFO",
+        "rule": "CE-TT",
+        "msg": "Chưa bật Trusted Types (require-trusted-types-for 'script').",
+        "src": "CSP Evaluator"
+      }
+    ],
+    "complexity": {
+      "directives": 14,
+      "sources": 19,
+      "length": 385
+    },
+    "score": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  {
+    "id": "JS-profile",
+    "name": "CSP gốc trang /profile của Juice Shop",
+    "csp": "img-src 'self' https://example.com/x.png; script-src 'self' 'unsafe-eval'",
+    "findings": [
+      {
+        "sev": "MEDIUM",
+        "rule": "CE-UNSAFE-EVAL",
+        "msg": "'unsafe-eval' cho phép eval()/Function()/setTimeout(chuỗi).",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "LOW",
+        "rule": "CE-SELF",
+        "msg": "Allowlist 'self': file tải lên/JSONP cùng origin có thể bị lợi dụng.",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "HIGH",
+        "rule": "CE-OBJECT-SRC",
+        "msg": "object-src chưa là 'none' (plugin/<object>/<embed> chạy nội dung).",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "INFO",
+        "rule": "CE-TT",
+        "msg": "Chưa bật Trusted Types (require-trusted-types-for 'script').",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "MEDIUM",
+        "rule": "DC1-FRAMES",
+        "msg": "Không giới hạn frame-src: frame con data:/blob:/about: là nơi phát sinh lỗi kế thừa CSP (Cause #1, 8/29 lỗi bảo mật).",
+        "src": "DiffCSP"
+      }
+    ],
+    "complexity": {
+      "directives": 2,
+      "sources": 4,
+      "length": 73
+    },
+    "score": 8,
+    "high": 1,
+    "medium": 2,
+    "low": 1
+  },
+  {
+    "id": "D-bad1",
+    "name": "Ví dụ sai: nonce chỉ ở default-src (Cause #5)",
+    "csp": "default-src 'nonce-abc' 'strict-dynamic' 'unsafe-inline'",
+    "findings": [
+      {
+        "sev": "MEDIUM",
+        "rule": "CE-BASE-URI",
+        "msg": "Có nonce/hash nhưng thiếu base-uri: chèn <base> làm script tương đối tải từ host lạ.",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "HIGH",
+        "rule": "CE-OBJECT-SRC",
+        "msg": "object-src chưa là 'none' (plugin/<object>/<embed> chạy nội dung).",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "INFO",
+        "rule": "CE-TT",
+        "msg": "Chưa bật Trusted Types (require-trusted-types-for 'script').",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "HIGH",
+        "rule": "DC5-DEFAULT-FALLBACK",
+        "msg": "Nonce/hash/strict-dynamic chỉ nằm trong default-src: Firefox/Safari từng KHÔNG fallback (DiffCSP Cause #5) → nên ghi tường minh vào script-src.",
+        "src": "DiffCSP"
+      },
+      {
+        "sev": "HIGH",
+        "rule": "DC3-NOT-IGNORED",
+        "msg": "'unsafe-inline' + 'strict-dynamic' trong default-src: Chromium từng không bỏ qua 'unsafe-inline' (Cause #3).",
+        "src": "DiffCSP"
+      },
+      {
+        "sev": "MEDIUM",
+        "rule": "DC1-FRAMES",
+        "msg": "Không giới hạn frame-src: frame con data:/blob:/about: là nơi phát sinh lỗi kế thừa CSP (Cause #1, 8/29 lỗi bảo mật).",
+        "src": "DiffCSP"
+      }
+    ],
+    "complexity": {
+      "directives": 1,
+      "sources": 3,
+      "length": 56
+    },
+    "score": 13,
+    "high": 3,
+    "medium": 2,
+    "low": 0
+  },
+  {
+    "id": "D-bad2",
+    "name": "Ví dụ sai: URL non-ASCII (Cause #9)",
+    "csp": "script-src 'self' http://üüü.de; object-src 'none'",
+    "findings": [
+      {
+        "sev": "LOW",
+        "rule": "CE-SELF",
+        "msg": "Allowlist 'self': file tải lên/JSONP cùng origin có thể bị lợi dụng.",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "INFO",
+        "rule": "CE-TT",
+        "msg": "Chưa bật Trusted Types (require-trusted-types-for 'script').",
+        "src": "CSP Evaluator"
+      },
+      {
+        "sev": "HIGH",
+        "rule": "DC9-NON-ASCII",
+        "msg": "Có ký tự non-ASCII: Chromium/Safari bỏ CẢ directive (Cause #9) → CSP mất tác dụng.",
+        "src": "DiffCSP"
+      },
+      {
+        "sev": "MEDIUM",
+        "rule": "DC1-FRAMES",
+        "msg": "Không giới hạn frame-src: frame con data:/blob:/about: là nơi phát sinh lỗi kế thừa CSP (Cause #1, 8/29 lỗi bảo mật).",
+        "src": "DiffCSP"
+      },
+      {
+        "sev": "LOW",
+        "rule": "EXFIL-IMG",
+        "msg": "Không giới hạn img-src/connect-src: dữ liệu có thể bị rò rỉ qua request ra ngoài.",
+        "src": "Đề tài"
+      }
+    ],
+    "complexity": {
+      "directives": 2,
+      "sources": 3,
+      "length": 50
+    },
+    "score": 7,
+    "high": 1,
+    "medium": 1,
+    "low": 2
+  }
+]

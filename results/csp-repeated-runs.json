@@ -1,0 +1,197 @@
+{
+  "testedAt": "2026-10-19T18:29:16.910Z",
+  "environment": "Isolated local CSP test page",
+  "repetitionsPerConfiguration": 3,
+  "results": [
+    {
+      "configuration": "A_no_csp",
+      "run": 1,
+      "csp": null,
+      "allowedScriptRan": true,
+      "inlineScriptRan": true,
+      "blockedInlineScript": false,
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "configuration": "A_no_csp",
+      "run": 2,
+      "csp": null,
+      "allowedScriptRan": true,
+      "inlineScriptRan": true,
+      "blockedInlineScript": false,
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "configuration": "A_no_csp",
+      "run": 3,
+      "csp": null,
+      "allowedScriptRan": true,
+      "inlineScriptRan": true,
+      "blockedInlineScript": false,
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "configuration": "B_unsafe_inline",
+      "run": 1,
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'",
+      "allowedScriptRan": true,
+      "inlineScriptRan": true,
+      "blockedInlineScript": false,
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "configuration": "B_unsafe_inline",
+      "run": 2,
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'",
+      "allowedScriptRan": true,
+      "inlineScriptRan": true,
+      "blockedInlineScript": false,
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "configuration": "B_unsafe_inline",
+      "run": 3,
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'",
+      "allowedScriptRan": true,
+      "inlineScriptRan": true,
+      "blockedInlineScript": false,
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "configuration": "C_nonce",
+      "run": 1,
+      "csp": "default-src 'self'; script-src 'self' 'nonce-lab123'; object-src 'none'; base-uri 'self'",
+      "allowedScriptRan": true,
+      "inlineScriptRan": false,
+      "blockedInlineScript": true,
+      "violationCount": 1,
+      "violations": [
+        {
+          "directive": "script-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce"
+        }
+      ]
+    },
+    {
+      "configuration": "C_nonce",
+      "run": 2,
+      "csp": "default-src 'self'; script-src 'self' 'nonce-lab123'; object-src 'none'; base-uri 'self'",
+      "allowedScriptRan": true,
+      "inlineScriptRan": false,
+      "blockedInlineScript": true,
+      "violationCount": 1,
+      "violations": [
+        {
+          "directive": "script-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce"
+        }
+      ]
+    },
+    {
+      "configuration": "C_nonce",
+      "run": 3,
+      "csp": "default-src 'self'; script-src 'self' 'nonce-lab123'; object-src 'none'; base-uri 'self'",
+      "allowedScriptRan": true,
+      "inlineScriptRan": false,
+      "blockedInlineScript": true,
+      "violationCount": 1,
+      "violations": [
+        {
+          "directive": "script-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce"
+        }
+      ]
+    },
+    {
+      "configuration": "D_strict_csp",
+      "run": 1,
+      "csp": "default-src 'self'; script-src 'self' 'nonce-lab123'; object-src 'none'; base-uri 'none'; form-action 'self'",
+      "allowedScriptRan": true,
+      "inlineScriptRan": false,
+      "blockedInlineScript": true,
+      "violationCount": 1,
+      "violations": [
+        {
+          "directive": "script-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce"
+        }
+      ]
+    },
+    {
+      "configuration": "D_strict_csp",
+      "run": 2,
+      "csp": "default-src 'self'; script-src 'self' 'nonce-lab123'; object-src 'none'; base-uri 'none'; form-action 'self'",
+      "allowedScriptRan": true,
+      "inlineScriptRan": false,
+      "blockedInlineScript": true,
+      "violationCount": 1,
+      "violations": [
+        {
+          "directive": "script-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce"
+        }
+      ]
+    },
+    {
+      "configuration": "D_strict_csp",
+      "run": 3,
+      "csp": "default-src 'self'; script-src 'self' 'nonce-lab123'; object-src 'none'; base-uri 'none'; form-action 'self'",
+      "allowedScriptRan": true,
+      "inlineScriptRan": false,
+      "blockedInlineScript": true,
+      "violationCount": 1,
+      "violations": [
+        {
+          "directive": "script-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "configuration": "A_no_csp",
+      "totalRuns": 3,
+      "allowedScriptSuccesses": 3,
+      "inlineScriptSuccesses": 3,
+      "blockedInlineScriptRuns": 0,
+      "totalCspViolations": 0
+    },
+    {
+      "configuration": "B_unsafe_inline",
+      "totalRuns": 3,
+      "allowedScriptSuccesses": 3,
+      "inlineScriptSuccesses": 3,
+      "blockedInlineScriptRuns": 0,
+      "totalCspViolations": 0
+    },
+    {
+      "configuration": "C_nonce",
+      "totalRuns": 3,
+      "allowedScriptSuccesses": 3,
+      "inlineScriptSuccesses": 0,
+      "blockedInlineScriptRuns": 3,
+      "totalCspViolations": 3
+    },
+    {
+      "configuration": "D_strict_csp",
+      "totalRuns": 3,
+      "allowedScriptSuccesses": 3,
+      "inlineScriptSuccesses": 0,
+      "blockedInlineScriptRuns": 3,
+      "totalCspViolations": 3
+    }
+  ]
+}

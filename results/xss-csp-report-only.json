@@ -1,0 +1,242 @@
+{
+  "testedAt": "2026-10-20T03:10:13.517Z",
+  "testType": "CSP Report-Only on local Juice Shop",
+  "policy": "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'",
+  "result": {
+    "pageUrl": "http://localhost:3000/#/search?q=CSP_REPORT_TEST_%3Cimg%20src%3Dx%20onerror%3D%22window.__xssReportTest%3Dtrue%22%3E",
+    "javascriptExecuted": true,
+    "violations": [
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "script-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "script-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "font-src",
+        "blockedURI": "https://fonts.gstatic.com/s/vt323/v18/pxiKyp0ihIEF2isQFJXGdg.woff2",
+        "disposition": "report"
+      },
+      {
+        "directive": "font-src",
+        "blockedURI": "https://fonts.gstatic.com/s/vt323/v18/pxiKyp0ihIEF2isRFJXGdg.woff2",
+        "disposition": "report"
+      },
+      {
+        "directive": "font-src",
+        "blockedURI": "https://fonts.gstatic.com/s/vt323/v18/pxiKyp0ihIEF2isfFJU.woff2",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "script-src-attr",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "style-src-elem",
+        "blockedURI": "inline",
+        "disposition": "report"
+      },
+      {
+        "directive": "script-src-attr",
+        "blockedURI": "inline",
+        "disposition": "report"
+      }
+    ]
+  },
+  "pageErrors": []
+}

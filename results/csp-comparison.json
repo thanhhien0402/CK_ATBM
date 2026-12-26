@@ -1,0 +1,39 @@
+{
+  "testedAt": "2026-10-19T18:25:52.407Z",
+  "environment": "Isolated local CSP test page",
+  "results": [
+    {
+      "configuration": "A_no_csp",
+      "csp": null,
+      "setupScriptRan": true,
+      "allowedScriptRan": true,
+      "inlineScriptRan": true,
+      "violations": [],
+      "violationCount": 0
+    },
+    {
+      "configuration": "B_unsafe_inline",
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'",
+      "setupScriptRan": true,
+      "allowedScriptRan": true,
+      "inlineScriptRan": true,
+      "violations": [],
+      "violationCount": 0
+    },
+    {
+      "configuration": "C_nonce",
+      "csp": "default-src 'self'; script-src 'self' 'nonce-lab123'; object-src 'none'; base-uri 'self'",
+      "setupScriptRan": true,
+      "allowedScriptRan": true,
+      "inlineScriptRan": false,
+      "violations": [
+        {
+          "directive": "script-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce"
+        }
+      ],
+      "violationCount": 1
+    }
+  ]
+}

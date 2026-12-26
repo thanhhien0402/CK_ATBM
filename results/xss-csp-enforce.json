@@ -1,0 +1,29 @@
+{
+  "testedAt": "2026-10-20T03:11:32.463Z",
+  "testType": "CSP enforcement on local Juice Shop",
+  "policy": "script-src 'self'; script-src-attr 'none'",
+  "result": {
+    "pageUrl": "http://localhost:3000/#/search?q=CSP_ENFORCE_TEST_%3Cimg%20src%3Dx%20onerror%3D%22window.__xssEnforceTest%3Dtrue%22%3E",
+    "javascriptExecuted": false,
+    "searchValueHTML": "CSP_ENFORCE_TEST_<img src=\"x\" onerror=\"window.__xssEnforceTest=true\">",
+    "onerrorAttributePresent": true,
+    "violations": [
+      {
+        "directive": "script-src-elem",
+        "blockedURI": "inline",
+        "disposition": "enforce"
+      },
+      {
+        "directive": "script-src-elem",
+        "blockedURI": "inline",
+        "disposition": "enforce"
+      },
+      {
+        "directive": "script-src-attr",
+        "blockedURI": "inline",
+        "disposition": "enforce"
+      }
+    ]
+  },
+  "pageErrors": []
+}

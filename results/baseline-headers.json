@@ -1,0 +1,11 @@
+{
+  "collectedAt": "2026-10-19T17:56:14.380Z",
+  "url": "http://localhost:3000/#/",
+  "status": 200,
+  "securityHeaders": {
+    "content-security-policy": null,
+    "content-security-policy-report-only": null,
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "SAMEORIGIN"
+  }
+}

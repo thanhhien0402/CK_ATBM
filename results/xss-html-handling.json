@@ -1,0 +1,20 @@
+{
+  "testedAt": "2026-10-19T18:46:03.697Z",
+  "testType": "HTML handling check",
+  "result": {
+    "pageUrl": "http://localhost:3000/#/search?q=CSP_TEST_%3Cb%3EMARK%3C%2Fb%3E",
+    "inputValue": "CSP_TEST_<b>MARK</b>",
+    "searchValueText": "CSP_TEST_MARK",
+    "searchValueHTML": "CSP_TEST_<b>MARK</b>",
+    "boldElementsInsideSearchValue": [
+      {
+        "tagName": "B",
+        "textContent": "MARK",
+        "outerHTML": "<b>MARK</b>"
+      }
+    ],
+    "rawInputAppearsAsText": false
+  },
+  "dialogs": [],
+  "pageErrors": []
+}

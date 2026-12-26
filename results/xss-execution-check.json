@@ -1,0 +1,21 @@
+{
+  "testedAt": "2026-10-19T18:47:20.918Z",
+  "testType": "Benign JavaScript execution check",
+  "result": {
+    "pageUrl": "http://localhost:3000/#/search?q=CSP_EXECUTION_TEST_%3Cimg%20src%3Dx%20onerror%3D%22window.__xssTestExecuted%3Dtrue%22%3E",
+    "searchValueText": "CSP_EXECUTION_TEST_",
+    "searchValueHTML": "CSP_EXECUTION_TEST_<img src=\"x\" onerror=\"window.__xssTestExecuted=true\">",
+    "imageElements": [
+      {
+        "outerHTML": "<img src=\"x\" onerror=\"window.__xssTestExecuted=true\">",
+        "hasOnerrorAttribute": true,
+        "imageComplete": true,
+        "naturalWidth": 0
+      }
+    ],
+    "javascriptExecuted": true,
+    "cspViolations": []
+  },
+  "pageErrors": [],
+  "dialogs": []
+}

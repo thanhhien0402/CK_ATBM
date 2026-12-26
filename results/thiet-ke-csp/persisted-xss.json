@@ -1,0 +1,484 @@
+{
+  "meta": {
+    "testedAt": "2026-12-15T04:20:23.465Z",
+    "versions": {
+      "webkit": "27.2",
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0"
+    },
+    "created": [
+      {
+        "id": "U1",
+        "status": 201
+      },
+      {
+        "id": "U2",
+        "status": 400
+      }
+    ]
+  },
+  "rows": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V0",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V0",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V0",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V0",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V0",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V0",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V1",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V1",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V1",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V1",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V1",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V1",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V2",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 2,
+      "directives": "script-src-elem"
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V2",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 2,
+      "directives": "script-src-elem"
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V2",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 2,
+      "directives": "script-src-elem"
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V2",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 2,
+      "directives": "script-src-elem"
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V2",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 2,
+      "directives": "script-src-elem"
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V2",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 2,
+      "directives": "script-src-elem"
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V3",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V3",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V3",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V3",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V3",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V3",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V4",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V4",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V4",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V4",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V4",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V4",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V5",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 11,
+      "directives": "require-trusted-types-for trusted-types"
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V5",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 11,
+      "directives": "require-trusted-types-for trusted-types"
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V5",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 8,
+      "directives": "require-trusted-types-for trusted-types"
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V5",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 8,
+      "directives": "require-trusted-types-for trusted-types"
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V5",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 6,
+      "directives": "require-trusted-types-for trusted-types"
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V5",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 6,
+      "directives": "require-trusted-types-for trusted-types"
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V6",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "variant": "V6",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V6",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "variant": "V6",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V6",
+      "sink": "S3",
+      "payload": "U1",
+      "category": "H3 javascript: URL",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "variant": "V6",
+      "sink": "S3",
+      "payload": "U2",
+      "category": "H4 event handler",
+      "success": false,
+      "violations": 0,
+      "directives": ""
+    }
+  ]
+}

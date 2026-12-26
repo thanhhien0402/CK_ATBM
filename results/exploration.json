@@ -1,0 +1,57 @@
+{
+  "collectedAt": "2026-10-19T17:58:00.432Z",
+  "status": 200,
+  "title": "OWASP Juice Shop",
+  "url": "http://localhost:3000/#/",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "placeholder": "",
+      "ariaLabel": "",
+      "name": ""
+    }
+  ],
+  "buttons": [
+    "menu",
+    "OWASP Juice Shop",
+    "search",
+    "close",
+    "account_circle\nAccount",
+    "shopping_cart\nYour Basket\n0",
+    "language\nEN",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "add_shopping_cart\nAdd to Basket",
+    "school\nHelp getting started",
+    "visibility_off\nDismiss",
+    "Force page reload"
+  ],
+  "links": [
+    {
+      "text": "But me wait!",
+      "href": "https://www.youtube.com/watch?v=9PnbKL3wuH4"
+    },
+    {
+      "text": "Open Worldwide Application Security Project (OWASP)",
+      "href": "https://owasp.org"
+    },
+    {
+      "text": "https://owasp-juice.shop",
+      "href": "https://owasp-juice.shop"
+    }
+  ],
+  "consoleErrors": []
+}
